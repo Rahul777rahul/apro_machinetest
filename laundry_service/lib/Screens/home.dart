@@ -1,5 +1,7 @@
+// 
 import 'package:flutter/material.dart';
 import 'package:laundry_service/Screens/washandfold.dart';
+import 'package:lottie/lottie.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,6 +14,25 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: Column(
+  mainAxisSize: MainAxisSize.min, 
+  children: [
+    
+    NavigationBar(
+      shadowColor: Colors.black,
+      surfaceTintColor: Colors.black,
+      indicatorColor: Color.fromARGB(255, 210, 168, 110),
+      backgroundColor: Colors.white,
+      elevation: 0,
+      destinations: const [
+        NavigationDestination(icon: Icon(Icons.house_sharp), label: "Home"),
+        NavigationDestination(icon: Icon(Icons.card_travel), label: "Order"),
+        NavigationDestination(icon: Icon(Icons.card_giftcard), label: "Plans"),
+        NavigationDestination(icon: Icon(Icons.person), label: "Profile"),
+      ],
+    ),
+  ],
+),
       appBar: AppBar(
         
       title: Row(
@@ -19,16 +40,17 @@ class _HomeScreenState extends State<HomeScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.house,color: const Color.fromARGB(255, 6, 157, 132),),
-                  Text("Hometown",style: TextStyle(fontSize: 30),),
-                  Icon(Icons.arrow_downward)
+                  Icon(Icons.location_on,color: Color.fromARGB(255, 210, 168, 110),),
+                  Text("Hometown",style: TextStyle(fontSize: 20),),
+                  Icon(Icons.arrow_downward_outlined)
                 ],
               ),
-              Text("U Building,Kunnamkulam,guruvayoor road..",style: TextStyle(fontSize: 10,color: Colors.grey),)
+              Text("U Building,Kunnamkulam",style: TextStyle(fontSize: 10,color: Colors.grey),)
             ],
           ),
 
@@ -45,25 +67,26 @@ class _HomeScreenState extends State<HomeScreen> {
          child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 10,),
-            Text("Hey Rahul!",style: TextStyle(fontSize: 15,color: const Color.fromARGB(255, 6, 157, 132),),),
-            Text("What would you like to wash today?",style: TextStyle(fontSize: 30),),
-            SizedBox(height: 10,),
+            SizedBox(height: 30,),
+            Text("Hey Rahul!",style: TextStyle(fontSize: 15,color: const Color.fromARGB(255, 6, 157, 132))),
+            SizedBox(height: 5),
+            Text("What would you like to wash today?",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+            SizedBox(height: 30),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Column(
                   children: [
                     GestureDetector(
-                      onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=>AddCart()));
-                      },
+                      onTap: ()=>Navigator.push(context, MaterialPageRoute(builder: (context)=>AddCart())),
                       child: CircleAvatar(
                         radius: 25,
                         backgroundColor: const Color.fromARGB(255, 177, 255, 218),
+                        child: Lottie.asset("asset/Washing Machine.json"),
                       ),
                     ),
-                    Text("Wash & Fold")
+                    SizedBox(height: 10),
+                    Text("Wash & Fold",style: TextStyle(fontSize: 11))
                   ],
                 ),
                 Column(
@@ -75,9 +98,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: CircleAvatar(
                         radius: 25,
                         backgroundColor: const Color.fromARGB(255, 203, 255, 255),
+                        child: Lottie.asset("asset/Ironing Boy.json"),
                       ),
                     ),
-                    Text("Wash & Iron")
+                    SizedBox(height: 10),
+                    Text("Wash & Iron",style: TextStyle(fontSize: 11))
                   ],
                 ),
                 Column(
@@ -89,9 +114,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: CircleAvatar(
                         radius: 25,
                         backgroundColor: const Color.fromARGB(255, 237, 155, 251),
+                        child: Lottie.asset("asset/Dress.json"),
                       ),
                     ),
-                    Text("Dry Cleaning")
+                    SizedBox(height: 10),
+                    Text("Dry Cleaning",style: TextStyle(fontSize: 11))
                   ],
                 ),
                 Column(
@@ -103,9 +130,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: CircleAvatar(
                         radius: 25,
                         backgroundColor: const Color.fromARGB(255, 248, 196, 196),
+                        child: Lottie.asset("asset/Bathing time.json"),
                       ),
                     ),
-                    Text("Bed & Bath")
+                    SizedBox(height: 10),
+                    Text("Bed & Bath",style: TextStyle(fontSize: 11),)
                   ],
                 )
               ],
@@ -113,11 +142,10 @@ class _HomeScreenState extends State<HomeScreen> {
             SizedBox(height: 20,),
             Center(
         child: Container(
-          
           width: 500,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: const Color.fromARGB(255, 104, 235, 213),
+            color:  Color.fromARGB(255, 210, 168, 110),
           ),
           child: Padding(
             padding: const EdgeInsets.all(25.0),
@@ -154,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
             ),
             SizedBox(height: 20,),
-            Text("Special Services"),
+            Text("Special Services",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
             SizedBox(height: 20,),
 
             Row(
@@ -165,23 +193,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyft_3W61HqoSpM-_DdL6KYKIoj-Hn81_hTA&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Stain"),
+                        Text("Stain",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJhJUrCul4EcUwC7ZQVrr5fIgms1mJs6LcKg&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Blankets"),
+                        Text("Blankets",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSIoTO8RDBpzThQzytk4XGgoyX3046sUkQCA&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Jackets")
+                        Text("Jackets",style: TextStyle(fontSize: 12))
                   ],
                 ),
                 Column(
@@ -189,25 +220,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxRByfc64z2nLFz6k7WiD3BTRUcGpYRAjSPQ&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("HandWash"),
+                        Text("HandWash",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbevaHI8uKRd7DO1_fv_Wtw5M6ZJLw-bcELQ&s"),
                         ),
                         SizedBox(height: 5,),
-
-                        Text("Home Items"),
+                        Text("Home Items",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5DCa7ZDjfTrVa6db84OzDkvP4KXtO_LFqFZoap7ARmQ&s"),
                         ),
                         SizedBox(height: 5,),
-
-                        Text("BabyWear")
+                        Text("BabyWear",style: TextStyle(fontSize: 12))
 
                   ],
                 ),
@@ -216,23 +248,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
-                        ),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy0sLAUrOUEoTasarkXaHkwShccyG_Mkxdeg&s")
+                          ),
                         SizedBox(height: 5,),
-                        Text("Ironing"),
+                        Text("Ironing",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqZcSVPbKiJVCgafITijiB3zscsH1XFVr0uw&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Ethnic Wears"),
+                        Text("Ethnic Wears",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy0sLAUrOUEoTasarkXaHkwShccyG_Mkxdeg&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Eco-Friendly"),
+                        Text("Eco-Friendly",style: TextStyle(fontSize: 12)),
                   ],
                 ),
                 Column(
@@ -240,23 +275,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyKMcsviGV9vzLY7qjpxmtBSz7yiPvEU1b3A&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Shoes"),
+                        Text("Shoes",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJl7jXUTGfNSaiNSZu77p1aIoZk3wcsAOPyg&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Bags"),
+                        Text("Bags",style: TextStyle(fontSize: 12)),
                         SizedBox(height: 10,),
                         CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
+                          backgroundImage: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhoxEf6AVJA3Fo6gH2dVm0bNLtPMefltztoA&s"),
                         ),
                         SizedBox(height: 5,),
-                        Text("Special Care")
+                        Text("Special Care",style: TextStyle(fontSize: 12))
 
                   ],
                 )

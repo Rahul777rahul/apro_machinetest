@@ -1,19 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:laundry_service/Screens/home.dart';
 
 class Cart extends StatefulWidget {
-  const Cart({super.key});
+
+  final List<Map<String, dynamic>> items;
+
+  const Cart({super.key, required this.items});
 
   @override
   State<Cart> createState() => _CartState();
 }
 
 class _CartState extends State<Cart> {
+  bool slotConfirmed = false;
+
+String selectedAddress = "Home - Indeevaram Building, Koratty Infopark";
+String selectedDate = "Mon - Sep 18";
+String selectedTime = "10:00 PM";
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text("Your Cart",style: TextStyle(fontSize: 20),),
+        title: Text("Your Cart",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
         centerTitle: true,
         backgroundColor: Colors.white,
 
@@ -25,30 +35,113 @@ class _CartState extends State<Cart> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Your Basket"),
+                Text("Your Basket",style: TextStyle(fontSize: 17,fontWeight: FontWeight.bold),),
                 SizedBox(height: 20,),
                 Column(
+  children: widget.items
+      .where((item) => item['count'] > 0)
+      .map((item) {
+    return Column(
+      children: [
+        ListTile(
+          title: Text(
+            "${item['name']} x ${item['count']}",
+            style: TextStyle(fontSize: 15),
+          ),
+          trailing: Text(
+            "₹${item['price'] * item['count']}",
+            style: TextStyle(fontSize: 15, color: Colors.grey),
+          ),
+        ),
+        Divider(),
+      ],
+    );
+  }).toList(),
+),
+                Text("What do you need your Delivery?",style: TextStyle(fontSize: 17,fontWeight: FontWeight.bold),),
+                SizedBox(height: 20,),
+                
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    ListTile(
-                      title: Text("Shirt x 3"),
-                      trailing: Text("₹59",style: TextStyle(color: Colors.grey),),
+                    GestureDetector(
+                      onTap: (){},
+                      child: Container(
+                        
+                        width: 80,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.grey.withOpacity(0.2), width: 1.5),
+                        ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const [
+                          Text("3 Days", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                          SizedBox(height: 4),
+                          Text("(Free)", style: TextStyle(fontSize: 10, color: Colors.black54)),
+                        ],
+                      ),
+                                        ),
                     ),
-                    Divider(),
-                    ListTile(
-                      title: Text("T Shirt x 3"),
-                      trailing: Text("₹59",style: TextStyle(color: Colors.grey),),
+
+                  GestureDetector(
+                    onTap: () {
+                      
+                    },
+                    child: Container(
+                        width: 80,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: Colors.grey.withOpacity(0.2), 
+                              width: 1.5,
+                             ),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children:  [
+                            Text("2 Days",style: TextStyle(fontSize: 15,fontWeight: FontWeight.w500,color: Colors.black87,),),
+                            SizedBox(height: 4),
+                            Text(
+                              "(+₹50)",
+                              style: TextStyle(
+                              fontSize: 10,
+                                color: Colors.black54,
+                              ),
+                              ),
+                          ],
+                        ),
+                      ),
+                  ),
+    
+                    GestureDetector(
+                      onTap: () {
+                        
+                      },
+                      child: Container(
+                        width: 80,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: Colors.grey.withOpacity(0.2), width: 1.5),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Text("1 Days", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                            SizedBox(height: 4),
+                            Text("(+₹70)", style: TextStyle(fontSize: 10, color: Colors.black54)),
+                          ],
+                        ),
+                      ),
                     ),
-                    Divider(),
-                    ListTile(
-                      title: Text("Shirt x 3"),
-                      trailing: Text("₹59",style: TextStyle(color: Colors.grey),),
-                    ),
-                    Divider()
-                    
                   ],
                 ),
-                Text("What do you need your Delivery?")
-                //3container
               ],
             ),
             ),
@@ -57,14 +150,14 @@ class _CartState extends State<Cart> {
               height: 70,
               width: 600,
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 170, 253, 241)
+                color: Color.fromARGB(255, 210, 168, 110)
               ),
               child: Center(
                 child: ListTile(
-                  title: Text("Coupons and offers"),
+                  title: Text("Coupons and offers",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                 
-                  leading: Icon(Icons.money_off_csred_sharp,color: const Color.fromARGB(255, 2, 190, 140),),
-                  trailing: TextButton(onPressed: (){}, child: Text("4 offers >",style: TextStyle(color: const Color.fromARGB(255, 19, 209, 155)),)),
+                  leading: Icon(Icons.money_off_csred_sharp,color: Color.fromARGB(255, 82, 67, 44)),
+                  trailing: TextButton(onPressed: (){}, child: Text("4 offers >",style: TextStyle(fontSize: 10,color:  Color.fromARGB(255, 82, 67, 44)),)),
                 ),
               ),
             ),
@@ -73,34 +166,124 @@ class _CartState extends State<Cart> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Payment Summary"),
+                Text("Payment Summary",style: TextStyle(fontSize: 17,fontWeight: FontWeight.bold)),
                 ListTile(
                   title:Text("Item Total"),
                   trailing: Text("₹400"),
                 ),
                 ListTile(
-                  title:Text("Item Total"),
-                  trailing: Text("₹400"),
+                  title:Text("Taxes and Fee"),
+                  trailing: Text("₹59"),
                 ),
                 Divider(),
                 ListTile(
-                  title:Text("Total Amount to Pay",style: TextStyle(color: const Color.fromARGB(255, 62, 247, 213)),),
-                  trailing: Text("₹400",style: TextStyle(color: const Color.fromARGB(255, 62, 247, 213))),
+                  title:Text("Total Amount to Pay",style: TextStyle(color: Color.fromARGB(255, 210, 168, 110)),),
+                  trailing: Text("₹459",style: TextStyle(color: Color.fromARGB(255, 210, 168, 110))),
                 ),
                 SizedBox(height: 30,),
-                Text("Cancellation Policy",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30),),
+                Text("Cancellation Policy",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 17),),
                 SizedBox(height: 10,),
-                Text("Free cancellation if done more than 2 hrs before the service or delivery agent is arrived. A fee will be charges otherwise"),
-                SizedBox(height: 10,),
+                Text("Free cancellation if done more than 2 hrs before the service or delivery agent is arrived. A fee will be charges otherwise",style: TextStyle(fontSize: 12),),
+                SizedBox(height: 5,),
                 TextButton(
                   
-                  onPressed: (){}, child: Text("Read full policy")),
+                  onPressed: (){}, child: Text("Read full policy",style: TextStyle(color:  Color.fromARGB(255, 210, 168, 110)))),
                 SizedBox(height: 20,),
-                Text("Add a tip to the Professional"),
+                Text("Add a tip to the Professional",style: TextStyle(fontSize: 17,fontWeight: FontWeight.bold),),
+                SizedBox(height: 5,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                     Container(
+                      width: 55,
+                      height: 35,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.grey.withOpacity(0.2), 
+                            width: 1.5,
+                           ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "₹50",
+                          style: TextStyle(
+                          fontSize: 10,
+                            color: Colors.black54,
+                          ),
+                          ),
+                      ),
+                    ),
+                    Container(
+                      width: 55,
+                      height: 35,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.grey.withOpacity(0.2), 
+                            width: 1.5,
+                           ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "₹70",
+                          style: TextStyle(
+                          fontSize: 10,
+                            color: Colors.black54,
+                          ),
+                          ),
+                      ),
+                    ),
+                    Container(
+                      width: 55,
+                      height: 35,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.grey.withOpacity(0.2), 
+                            width: 1.5,
+                           ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "₹100",
+                          style: TextStyle(
+                          fontSize: 10,
+                            color: Colors.black54,
+                          ),
+                          ),
+                      ),
+                    ),
+                    Container(
+                      width: 55,
+                      height: 35,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.grey.withOpacity(0.2), 
+                            width: 1.5,
+                           ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "custom",
+                          style: TextStyle(
+                          fontSize: 10,
+                            color: Colors.black54,
+                          ),
+                          ),
+                      ),
+                    ),
+                  ],
+                ),
 
-                //4 conntainers
-                Text("100% of the tip goes to the Professional")
-                
+                SizedBox(height: 5,),
+                Text("100% of the tip goes to the Professional",style: TextStyle(fontSize: 12),),
+                SizedBox(height: 5,),
               ],
             ),
             
@@ -113,103 +296,185 @@ class _CartState extends State<Cart> {
       
     );
   }
-  Widget buildBottomCartBar() {
+Widget buildBottomCartBar() {
   return Container(
-    
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
     decoration: BoxDecoration(
       color: Colors.white,
       boxShadow: [
         BoxShadow(
-          color: Colors.black12, 
-          blurRadius: 10, 
-          offset: const Offset(0, -2), 
+          color: Colors.black12,
+          blurRadius: 10,
+          offset: Offset(0, -2),
         )
       ],
     ),
-    child: SizedBox(
-      width: double.infinity, 
-      height: 55,
-      child: ElevatedButton(
-        onPressed: () { 
-showModalBottomSheet<void>(
-  context: context,
-  builder: (BuildContext context) {
-    return Container(
-      height: 300, 
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min, // Fits height to content
-        children:[
-          ListTile(
-            title: Text("Saved Address"),
-            trailing: IconButton(onPressed: ()=>Navigator.pop(context), icon: Icon(Icons.cancel)),
-          ),
-          TextButton(onPressed: (){}, child: Text("+ Add another address")),
-          Divider(),
-          ListTile(
-            leading: Radio(value: null),
-            title: Text("Home"),
-            subtitle: Text("Indeevaram building, koratty   infopark,Indeevaram building,koratty infopar,india ph:+91 123456791"),
-            trailing: IconButton(onPressed: (){}, icon: Icon(Icons.more_vert)),
-          ),
-          Center(
+    child: slotConfirmed
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: Icon(Icons.house_sharp),
+                title: Text(selectedAddress,
+                    style: TextStyle(fontSize: 13)),
+                trailing: Icon(Icons.more_vert),
+              ),
+              ListTile(
+                leading: Icon(Icons.access_time_filled),
+                title: Text("$selectedDate - $selectedTime",
+                    style: TextStyle(fontSize: 13)),
+                trailing: Icon(Icons.more_vert),
+              ),
+              SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        Color.fromARGB(255, 210, 168, 110),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                  onPressed: ()=>Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (context) => HomeScreen()),(Route<dynamic> route) => false, 
+)
+,
+                  child: Text(
+                    "Proceed to Pay",
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
+          )
+        : SizedBox(
+            width: double.infinity,
+            height: 55,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.symmetric(horizontal: 120,vertical: 20),
-            backgroundColor: Colors.blue,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30),
-            ),
-            elevation: 0,
-                    ),
-                    child: const Text(
-            "Proceed to Check out", 
-            style: TextStyle(
-              color: Colors.white, 
-              fontSize: 16, 
-              fontWeight: FontWeight.bold,
-            ),
-                    ),
-              onPressed: (){
+                backgroundColor:
+                    Color.fromARGB(255, 210, 168, 110),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              onPressed: () {
+                showModalBottomSheet<void>(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return Container(
+                      height: 345,
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                        children: [
+                          ListTile(
+                            title: Text("Saved Address"),
+                            trailing: IconButton(
+                                onPressed: () =>
+                                    Navigator.pop(context),
+                                icon: Icon(Icons.cancel)),
+                          ),
 
-                Navigator.pop(context);
+                          TextButton(
+                              onPressed: () {},
+                              child: Text(
+                                  "+ Add another address",style: TextStyle(color: Colors.black),)),
 
-                showModalBottomSheet(
-    context: context,
-    isScrollControlled: true, // Necessary for the GridView height
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    builder: (context) => const SlotPickerSheet(),
-  );
-              } ,
+                          Divider(),
+
+                          ListTile(
+                            leading: Radio(
+                              
+                              activeColor: Colors.black,
+                                value: 1,
+                                groupValue: 1,
+                                onChanged: (v) {}),
+                            title: Text("Home"),
+                            subtitle: Text(
+                              "Indeevaram building, koratty infopark, india  ph:+91 123456791",
+                              style: TextStyle(fontSize: 10),
+                            ),
+                            trailing: IconButton(
+                                onPressed: () {},
+                                icon: Icon(Icons.more_vert)),
+                          ),
+
+                          SizedBox(height: 10),
+
+                          SizedBox(
+                            width: double.infinity,
+                            height: 60,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 20),
+                                backgroundColor:
+                                    Color.fromARGB(255, 210, 168, 110),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.circular(30),
+                                ),
+                              ),
+                              child: const Text(
+                                "Proceed to Check out",
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight:
+                                        FontWeight.bold),
+                              ),
+                              onPressed: () async {
+                                Navigator.pop(context);
+                            
+                                var result =
+                                    await showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  shape:
+                                      const RoundedRectangleBorder(
+                                    borderRadius:
+                                        BorderRadius.vertical(
+                                            top:
+                                                Radius.circular(
+                                                    20)),
+                                  ),
+                                  builder: (context) =>
+                                      const SlotPickerSheet(),
+                                );
+                            
+                                if (result != null) {
+                                  setState(() {
+                                    slotConfirmed = true;
+                                    selectedTime =
+                                        result["time"];
+                                  });
+                                }
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+              child: Text(
+                "Add Address & Slot",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold),
+              ),
             ),
           ),
-        ],
-      ),
-    );
-  },
-);
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.blue,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
-          elevation: 0,
-        ),
-        child: const Text(
-          "Add Address & Slot", 
-          style: TextStyle(
-            color: Colors.white, 
-            fontSize: 16, 
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    ),
   );
 }
 
@@ -237,7 +502,7 @@ class _SlotPickerSheetState extends State<SlotPickerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    const Color themeColor = Color.fromARGB(255, 42, 197, 217);
+    const Color themeColor = Color.fromARGB(255, 210, 168, 110);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -250,7 +515,7 @@ class _SlotPickerSheetState extends State<SlotPickerSheet> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text("When should the Order Pick?",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
               IconButton(
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close),
@@ -277,7 +542,7 @@ class _SlotPickerSheetState extends State<SlotPickerSheet> {
           
           GridView.builder(
             shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(), // Grid scrolls with the Sheet
+            physics: const NeverScrollableScrollPhysics(), 
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4,
               childAspectRatio: 2.2,
@@ -301,7 +566,10 @@ class _SlotPickerSheetState extends State<SlotPickerSheet> {
               onPressed: () {
                 
                 
-Navigator.pop(context);
+Navigator.pop(context, {
+  "date": selectedDateIndex,
+  "time": selectedTime,
+});
 
               },
               child: const Text("Proceed to Check out",

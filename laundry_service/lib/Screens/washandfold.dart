@@ -11,6 +11,22 @@ class AddCart extends StatefulWidget {
 
 class _AddCartState extends State<AddCart> {
   
+  int get totalItems {
+  int total = 0;
+  for (var item in items) {
+    total += item['count'] as int;
+  }
+  return total;
+}
+
+int get totalPrice {
+  int total = 0;
+  for (var item in items) {
+    total += (item['count'] as int) * (item['price'] as int);
+  }
+  return total;
+}
+  
   final List<Map<String, dynamic>> items = [
     {"name": "Shirt", "price": 40, "count": 0},
     {"name": "T-Shirt", "price": 40, "count": 0},
@@ -35,7 +51,7 @@ class _AddCartState extends State<AddCart> {
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            indicatorColor: Colors.blue,
+            indicatorColor:  Color.fromARGB(255, 210, 168, 110),
             indicatorWeight: 3,
             labelColor: Colors.black,
             unselectedLabelColor: Colors.grey,
@@ -104,42 +120,59 @@ class _AddCartState extends State<AddCart> {
     );
   }
   Widget _buildAddButton(int index) {
-    int count = items[index]['count'];
-    Color themeColor = Colors.blue;
+  int count = items[index]['count'];
+  Color themeColor = const Color.fromARGB(255, 210, 168, 110);
 
-    return Container(
-      height: 35,
-      width: 100,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: themeColor.withOpacity(0.5)),
-      ),
-      child: count == 0
-          ? InkWell(
-              onTap: () => setState(() => items[index]['count']++),
-              borderRadius: BorderRadius.circular(20),
-              child: Center(
-                child: Text("Add", style: TextStyle(color: themeColor, fontWeight: FontWeight.bold)),
+  return Container(
+    height: 32, 
+    width: 90,  
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: themeColor.withOpacity(0.5)),
+    ),
+    child: count == 0
+        ? InkWell(
+            onTap: () => setState(() => items[index]['count']++),
+            borderRadius: BorderRadius.circular(20),
+            child: Center(
+              child: Text("Add", 
+                style: TextStyle(color: themeColor, fontWeight: FontWeight.bold)
               ),
-            )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(Icons.remove, size: 18, color: themeColor),
-                  onPressed: () => setState(() => items[index]['count']--),
-                ),
-                Text("$count", style: TextStyle(color: themeColor, fontWeight: FontWeight.bold)),
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(Icons.add, size: 18, color: themeColor),
-                  onPressed: () => setState(() => items[index]['count']++),
-                ),
-              ],
             ),
-    );
-  }
+          )
+        : Row(
+            children: [
+              
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    if (items[index]['count'] > 0) {
+                      setState(() => items[index]['count']--);
+                    }
+                  },
+                  child: Icon(Icons.remove, size: 16, color: themeColor),
+                ),
+              ),
+              
+              Text(
+                "$count",
+                style: TextStyle(
+                  color: themeColor, 
+                  fontWeight: FontWeight.bold, 
+                  fontSize: 14
+                ),
+              ),
+              
+              Expanded(
+                child: InkWell(
+                  onTap: () => setState(() => items[index]['count']++),
+                  child: Icon(Icons.add, size: 16, color: themeColor),
+                ),
+              ),
+            ],
+          ),
+  );
+}
   Widget buildBottomCartBar() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -150,21 +183,29 @@ class _AddCartState extends State<AddCart> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Text("10 items", style: TextStyle(color: Colors.grey)),
-              // Text("Total ₹ 400", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue)),
-            ],
-          ),
+          Column(
+  mainAxisSize: MainAxisSize.min,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text("$totalItems items",
+        style: TextStyle(color: Colors.grey)),
+    Text(
+      "Total ₹ $totalPrice",
+      style: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+        color: Color.fromARGB(255, 210, 168, 110),
+      ),
+    ),
+  ],
+),
           ElevatedButton(
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context)=>Cart()));
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>Cart(items: items)));
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor:  Colors.blue,
-              minimumSize:  Size(200, 50),
+              backgroundColor:   Color.fromARGB(255, 210, 168, 110),
+              minimumSize:  Size(170, 50),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
             ),
             child:  Text("Go to cart", style: TextStyle(color: Colors.white, fontSize: 16)),
