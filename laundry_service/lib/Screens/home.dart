@@ -1,4 +1,3 @@
-// 
 import 'package:flutter/material.dart';
 import 'package:laundry_service/Screens/washandfold.dart';
 import 'package:lottie/lottie.dart';
@@ -50,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.arrow_downward_outlined)
                 ],
               ),
-              Text("U Building,Kunnamkulam",style: TextStyle(fontSize: 10,color: Colors.grey),)
+              Text("Indeevaram Building, Koratty",style: TextStyle(fontSize: 10,color: Colors.grey),)
             ],
           ),
 
@@ -78,7 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Column(
                   children: [
                     GestureDetector(
-                      onTap: ()=>Navigator.push(context, MaterialPageRoute(builder: (context)=>AddCart())),
+                      onTap: ()=>Navigator.push(context, MaterialPageRoute(builder: (context)=>WashAndFold())),
                       child: CircleAvatar(
                         radius: 25,
                         backgroundColor: const Color.fromARGB(255, 177, 255, 218),
@@ -145,7 +144,10 @@ class _HomeScreenState extends State<HomeScreen> {
           width: 500,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color:  Color.fromARGB(255, 210, 168, 110),
+            // color:  Color.fromARGB(255, 210, 168, 110),
+            image: DecorationImage(image: AssetImage("asset/img1.jpg"),
+            fit: BoxFit.cover,
+            )
           ),
           child: Padding(
             padding: const EdgeInsets.all(25.0),
@@ -189,7 +191,9 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Column(
+                  //mainAxisAlignment: MainAxisAlignment.start,
                   children: [
+                    
                     CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color.fromARGB(255, 213, 237, 248),
